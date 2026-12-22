@@ -107,15 +107,16 @@ h1 em, h2 em { font-weight: 500; color: var(--brass); }
 .meeting-card { padding: 25px 28px 22px; background: var(--paper); color: var(--ink); max-width: 420px; width: 100%; justify-self: end; }
 .meeting-card-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #c5c0b4; padding-bottom: 15px; color: #716b5d; font: 8px var(--mono); letter-spacing: .1em; }
 .meeting-dot { width: 7px; height: 7px; border-radius: 50%; background: #78805c; }
-.meeting-frequency { margin: 24px 0 3px; font: 13px var(--sans); color: #706b60; }
 .meeting-day { margin: 0; font: 36px var(--serif); letter-spacing: -.02em; }
-.meeting-details { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin: 18px 0; padding: 15px 0; border-top: 1px solid #c5c0b4; border-bottom: 1px solid #c5c0b4; }
-.meeting-details span:first-child { font: 22px var(--serif); color: #756343; }
-.meeting-details span:last-child { color: #56544e; font-size: 10px; line-height: 1.7; text-align: right; }
+.meeting-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 18px 0; padding: 15px 0; border-top: 1px solid #c5c0b4; border-bottom: 1px solid #c5c0b4; }
+.meeting-time { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.meeting-time-label { color: #716b5d; font: 8px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.meeting-time time { color: #756343; font: 22px var(--serif); }
 .meeting-footnote { margin: 0; color: #747066; font-size: 9px; line-height: 1.65; }
 .meeting-link { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid #c5c0b4; text-decoration: none; font-size: 10px; }
 .meeting-link span { color: #88734c; font-size: 15px; }
-.meeting-bottom { display: flex; justify-content: space-between; padding: 18px 0; border-top: 1px solid var(--line-dark); font: 8px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.meeting-bottom { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line-dark); font: 8px/1.6 var(--mono); color: var(--muted); letter-spacing: .06em; }
+.meeting-bottom > span { max-width: 78%; }
 .meeting-bottom a { text-decoration: none; color: var(--paper); }
 .meeting-bottom a span { color: var(--brass); margin-left: 9px; }
 
@@ -473,7 +474,7 @@ h1 em, h2 em { font-weight: 500; color: var(--brass); }
   .meetings h2, .history h2, .contact h2 { font-size: clamp(49px, 12vw, 69px); }
   .meeting-card { max-width: none; padding: 21px; }
   .meeting-day { font-size: 32px; }
-  .meeting-bottom { gap: 10px; font-size: 7px; }
+  .meeting-bottom { align-items: flex-start; gap: 10px; font-size: 7px; }
   .officers { padding-top: 68px; padding-bottom: 68px; }
   .officers-heading { display: block; margin: 38px 0 28px; }
   .officers-heading > p { margin-top: 17px; font-size: 10px; }

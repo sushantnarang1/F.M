@@ -5,7 +5,7 @@ A mobile-first static website and public historical archive for Copestone-Ophir 
 ## Project structure
 
 - `index.html`, `history/`, `events/`, `gallery/`, `contact/`, and `thank-you/` are static pages; CSS and JavaScript live at the repository root.
-- `assets/` contains optimized web copies of the supplied Masonic illustration, lodge photograph, lodge emblem detail, Grand Lodge of New Jersey seal, and Great 8th Masonic District emblem; `assets/originals/` preserves the original uploaded files in the repository, and originals are excluded from the public deployment. Captions intentionally identify unknown dates and context.
+- `assets/` contains optimized web copies of supplied lodge materials and the Masonic Traditions gallery photos; `assets/originals/` preserves the uploaded originals in the repository, and originals are excluded from the public deployment. Captions intentionally identify unknown dates and context.
 - `data/events.json` is a public-only event feed refreshed by the GitHub Pages workflow.
 - `cloudflare-worker/` validates form submissions, checks Cloudflare Turnstile, and passes accepted inquiries to Apps Script.
 - `apps-script/Code.gs` stores inquiries in a private Google Sheet and sends private email notifications.

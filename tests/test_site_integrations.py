@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -132,6 +133,21 @@ class HistoricalContentTests(unittest.TestCase):
             "eighth-masonic-district.png",
         ):
             self.assertIn(asset, content)
+
+    def test_masonic_traditions_gallery_assets_are_deployed(self):
+        content = (ROOT / "gallery" / "index.html").read_text(encoding="utf-8")
+        assets = re.findall(r'data-image="(/assets/masonic-traditions/[^"]+)"', content)
+        workflow = (ROOT / ".github" / "workflows" / "deploy-pages.yml").read_text(encoding="utf-8")
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+
+        self.assertGreater(len(assets), 0)
+        self.assertIn('id="album-2027"', content)
+        self.assertIn("2027", content)
+        self.assertIn("A Look Inside", content)
+        self.assertIn('href="/gallery/#album-2027"', home)
+        self.assertIn("cp -R assets/masonic-traditions _site/assets/", workflow)
+        for asset in assets:
+            self.assertTrue((ROOT / asset.lstrip("/")).is_file(), asset)
 
 
 if __name__ == "__main__":

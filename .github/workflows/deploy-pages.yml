@@ -51,6 +51,7 @@ jobs:
           cp assets/lodge-artwork.jpg assets/lodge-emblem.jpg assets/lodge-members.jpg \
             assets/gemini-masonic-illustration.jpg assets/lodge-emblem-screenshot.jpg \
             assets/grand-lodge-new-jersey-seal.jpg assets/eighth-masonic-district.png _site/assets/
+          cp -R assets/masonic-traditions _site/assets/
           cp data/events.json _site/data/
           cp -R history events gallery contact thank-you _site/
 
